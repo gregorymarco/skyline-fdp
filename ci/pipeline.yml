@@ -1,0 +1,13 @@
+# Build pipeline (runs on the internal CI cluster, not GitHub Actions).
+image: python:3.12-slim
+env:
+  TZ: UTC
+stages:
+  - name: test
+    script:
+      - pip install -e ".[test]"
+      - pytest -q
+  - name: package
+    when: tag
+    script:
+      - python -m build
