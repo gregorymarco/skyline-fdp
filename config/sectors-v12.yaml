@@ -1,0 +1,34 @@
+# Airspace adaptation - Northgate ACC (training data, fictional airspace)
+# Owner: Airspace & Procedures. Changes require an approved ACR and an entry
+# in RELEASE-NOTES.md (FDP-REQ-051).
+version: v12
+airac: "2601"
+
+departure_allowance_min: 15   # taxi + climb allowance added to EOBT
+handoff_lead_minutes: 5       # FDP-REQ-022
+
+squawk_pool:                  # SSR codes allocated to Northgate (octal)
+  first: "4201"
+  last: "4277"
+
+stca:
+  lookahead_s: 120
+  step_s: 5
+  horizontal_nm: 5.0
+  vertical_ft: 1000
+
+aerodromes:
+  XNGA: {lat: 45.20, lon: -78.30}
+  XNGB: {lat: 45.95, lon: -73.60}
+  XNGC: {lat: 47.30, lon: -74.90}
+
+fixes:
+  ARVOK: {lat: 45.30, lon: -77.90, sector: NGT-W}
+  BELTA: {lat: 45.55, lon: -77.20, sector: NGT-W}
+  CIRUS: {lat: 45.70, lon: -76.40, sector: NGT-C}
+  DOMEK: {lat: 46.05, lon: -75.80, sector: NGT-C}
+  ELKOR: {lat: 45.60, lon: -75.70, sector: NGT-C}
+  FALCO: {lat: 45.75, lon: -74.90, sector: NGT-E}
+  GOLVA: {lat: 45.90, lon: -74.10, sector: NGT-E}
+  HAKOS: {lat: 46.60, lon: -75.60, sector: NGT-N}
+  IKVAL: {lat: 47.00, lon: -75.20, sector: NGT-N}
