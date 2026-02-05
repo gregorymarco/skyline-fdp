@@ -20,7 +20,7 @@ class ParseError(ValueError):
 
 
 _FPL_RE = re.compile(
-    r"^\(FPL-(?P<callsign>[A-Z0-9]{2,7})-(?P<rules>[IV])(?P<flight_type>[SNGMX])"
+    r"^\(FPL-(?P<callsign>[A-Z0-9]{2,7})-(?P<rules>[IVYZ])(?P<flight_type>[SNGMX])"
     r"\s+-(?P<type>[A-Z0-9]{2,4})/(?P<wake>[LMHJ])"
     r"\s+-(?P<dep>[A-Z]{4})(?P<eobt>\d{4})"
     r"\s+-N(?P<speed>\d{4})F(?P<fl>\d{3})"

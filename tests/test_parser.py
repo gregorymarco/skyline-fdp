@@ -24,6 +24,11 @@ def test_eobt_is_utc():  # FDP-REQ-005
     assert fp.eobt == datetime(2026, 11, 1, 6, 40, tzinfo=timezone.utc)
 
 
+@pytest.mark.parametrize("rules", ["IS", "VG", "YS", "ZN"])
+def test_accepts_flight_rules(rules):
+    assert parse_fpl(SAMPLE_FPL.replace("-IS ", f"-{rules} ")).flight_rules == rules[0]
+
+
 @pytest.mark.parametrize(
     "bad",
     [
