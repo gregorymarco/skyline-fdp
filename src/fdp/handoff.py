@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 from .models import SectorEntry
+from .timeutil import hhmmz
 
 log = logging.getLogger(__name__)
 
@@ -25,10 +26,6 @@ class HandoffProposal:
     cfl: int
     send_at_utc: datetime
     sent: bool = field(default=False, compare=False)
-
-
-def hhmmz(dt: datetime) -> str:
-    return dt.astimezone(timezone.utc).strftime("%H%MZ")
 
 
 def _field(value: str, width: int, name: str) -> str:

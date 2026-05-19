@@ -51,3 +51,5 @@ class SectorEntry:
     boundary_fix: str
     eta_utc: datetime
     cruise_fl: int
+    # Naive local wall-clock time. Supervisor display only (FDP-REQ-052).
+    entry_local: datetime | None = None

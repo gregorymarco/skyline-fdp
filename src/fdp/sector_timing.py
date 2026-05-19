@@ -1,4 +1,4 @@
-"""Fix estimates and sector sequence (FDP-REQ-010, FDP-REQ-011).
+"""Fix estimates and sector sequence (FDP-REQ-010, FDP-REQ-011, FDP-REQ-052).
 
 Simplifications (see SDD 4.2): ground speed equals filed TAS (no wind), flight
 is at cruise level from the first route fix, and a sector boundary is crossed
@@ -11,6 +11,7 @@ from datetime import timedelta
 from .config import AirspaceConfig
 from .geo import great_circle_nm
 from .models import FixEstimate, FlightPlan, SectorEntry
+from .timeutil import to_local
 
 
 def compute_estimates(fp: FlightPlan, cfg: AirspaceConfig) -> list[FixEstimate]:
@@ -41,6 +42,7 @@ def sector_entries(fp: FlightPlan, estimates: list[FixEstimate]) -> list[SectorE
                 boundary_fix=est.fix,
                 eta_utc=est.eta_utc,
                 cruise_fl=fp.cruise_fl,
+                entry_local=to_local(est.eta_utc),
             )
         )
         current = est.sector
