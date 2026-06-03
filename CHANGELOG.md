@@ -1,5 +1,8 @@
 # Changelog
 
+## R2.2.0 (2026-06-03)
+- Supervisor display: sector entry times shown in local time (FDP-REQ-052). New `timeutil.py`.
+
 ## R2.1.0 (2026-02-10)
 - Parser accepts Y and Z flight rules (FDP-REQ-003).
 
