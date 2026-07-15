@@ -12,18 +12,7 @@ from itertools import combinations
 
 from .config import StcaConfig
 from .geo import great_circle_nm
-
-
-@dataclass(frozen=True)
-class Track:
-    """Track built from the correlated flight plan (altitude = filed cruise level)."""
-
-    callsign: str
-    lat: float
-    lon: float
-    altitude_ft: int
-    ground_speed_kt: float
-    track_deg: float
+from .radar import Track
 
 
 @dataclass(frozen=True)

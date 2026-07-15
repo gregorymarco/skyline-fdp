@@ -1,6 +1,7 @@
 """Command-line entry point.
 
     python -m fdp plan  --config config/sectors-v13.yaml data/sample_plans.txt
+    python -m fdp stca  --config config/sectors-v13.yaml data/sample_tracks.txt
 """
 from __future__ import annotations
 
@@ -11,8 +12,10 @@ from datetime import timezone
 
 from . import __version__
 from .config import load_config
+from .conflict_alert import scan
 from .handoff import build_proposals, encode
 from .parser import ParseError, parse_fpl
+from .radar import parse_report
 from .sector_timing import timing_table
 from .squawk_pool import SquawkPool
 from .timeutil import local_offset
@@ -51,9 +54,19 @@ def cmd_plan(args, cfg) -> int:
     return 0
 
 
+def cmd_stca(args, cfg) -> int:
+    tracks = [parse_report(l) for l in open(args.file) if l.startswith("SUR|")]
+    for alert in scan(tracks, cfg.stca):
+        print(
+            f"STCA {alert.a} / {alert.b}: in {alert.seconds_to_conflict}s, "
+            f"{alert.predicted_horizontal_nm} NM, {alert.vertical_ft} ft"
+        )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="fdp")
-    ap.add_argument("command", choices=["plan"])
+    ap.add_argument("command", choices=["plan", "stca"])
     ap.add_argument("--config", required=True)
     ap.add_argument("file")
     args = ap.parse_args(argv)
@@ -61,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(levelname)-5s %(name)s  %(message)s")
     cfg = load_config(args.config)
     log.info("FDP %s starting; config=%s; host utc_offset=%s", __version__, cfg.version, _fmt_offset())
-    return cmd_plan(args, cfg)
+    return {"plan": cmd_plan, "stca": cmd_stca}[args.command](args, cfg)
 
 
 if __name__ == "__main__":
