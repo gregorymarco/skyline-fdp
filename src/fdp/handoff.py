@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 
 from .models import SectorEntry
-from .timeutil import hhmmz
+from .timeutil import from_local, hhmmz
 
 log = logging.getLogger(__name__)
 
@@ -55,6 +55,9 @@ def build_proposals(entries: list[SectorEntry], lead_minutes: int) -> list[Hando
     for e in entries:
         if e.from_sector is None:
             continue  # departure sector: no handoff
+        # Use the timing table's entry time so HOP scheduling matches what
+        # supervisors see on the display (DR-0198).
+        boundary_time = from_local(e.entry_local)
         out.append(
             HandoffProposal(
                 callsign=e.callsign,
@@ -63,7 +66,7 @@ def build_proposals(entries: list[SectorEntry], lead_minutes: int) -> list[Hando
                 boundary_fix=e.boundary_fix,
                 eta_utc=e.eta_utc,
                 cfl=e.cruise_fl,
-                send_at_utc=e.eta_utc - lead,
+                send_at_utc=boundary_time - lead,
             )
         )
     return out
