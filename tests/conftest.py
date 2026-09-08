@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def cfg():
-    return load_config(ROOT / "config" / "sectors-v12.yaml")
+    return load_config(ROOT / "config" / "sectors-v13.yaml")
 
 
 @pytest.fixture
