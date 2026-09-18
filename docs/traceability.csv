@@ -1,0 +1,23 @@
+req_id,design_ref,code_ref,test_ref,status
+FDP-REQ-001,SDD 4.1,parser.py:parse_fpl,test_parser.py::test_parses_valid_fpl,verified
+FDP-REQ-002,SDD 4.1,parser.py:parse_fpl,test_parser.py::test_rejects_malformed,verified
+FDP-REQ-003,SDD 4.1,parser.py:_FPL_RE,test_parser.py::test_accepts_flight_rules,verified
+FDP-REQ-005,SDD 3,parser.py; timeutil.py,test_parser.py::test_eobt_is_utc,verified
+FDP-REQ-010,SDD 4.2,sector_timing.py:compute_estimates,test_sector_timing.py::test_estimates_are_monotonic; test_first_estimate_includes_departure_allowance,verified
+FDP-REQ-011,SDD 4.2,sector_timing.py:sector_entries,test_sector_timing.py::test_sector_sequence,verified
+FDP-REQ-020,SDD 4.3,handoff.py:build_proposals,test_handoff.py::test_no_handoff_into_departure_sector,verified
+FDP-REQ-021,SDD 4.3,handoff.py:encode,test_handoff.py::test_handoff_message_format,verified
+FDP-REQ-022,SDD 4.3,handoff.py:build_proposals; HandoffScheduler,test_handoff.py::test_handoff_message_format; test_send_time_precedes_eta,verified
+FDP-REQ-023,SDD 6,—,—,not implemented (R2.4)
+FDP-REQ-030,SDD 2,squawk_pool.py:SquawkPool,test_squawk_pool.py::test_assign_unique,verified
+FDP-REQ-031,SDD 2,squawk_pool.py:assign,test_squawk_pool.py::test_assign_unique; test_same_flight_keeps_code,verified
+FDP-REQ-032,SDD 2,squawk_pool.py:assign,,verified
+FDP-REQ-033,SDD 2,squawk_pool.py:release,test_squawk_pool.py::test_release_frees_code,verified
+FDP-REQ-040,SDD 4.4,conflict_alert.py:predict,test_conflict_alert.py::test_head_on_same_level_alerts,verified
+FDP-REQ-041,SDD 4.4,conflict_alert.py:check_pair,test_conflict_alert.py::test_head_on_same_level_alerts; test_vertically_separated_no_alert; test_diverging_no_alert,verified
+FDP-REQ-042,SDD 4.4,conflict_alert.py:scan,demo R1.0 FAT,verified
+FDP-REQ-043,SDD 2,radar.py:from_mode_c,test_conflict_alert.py::test_vertically_separated_no_alert; test_parse_surveillance_report,verified
+FDP-REQ-050,—,—,analysis memo AM-07 (2025),verified
+FDP-REQ-051,SDD 5,config/,process,verified
+FDP-REQ-052,SDD 3,timeutil.py:to_local; sector_timing.py,demo R2.2 SAT,verified
+FDP-REQ-060,SDD 4.3,handoff.py:HandoffScheduler.due,inspection,verified
