@@ -1,6 +1,6 @@
 [project]
 name = "skyline-fdp"
-version = "2.2.0"
+version = "2.3.0"
 description = "Flight Data Processor for the Northgate ACC (training system)"
 requires-python = ">=3.10"
 dependencies = ["PyYAML>=6"]
